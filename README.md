@@ -208,9 +208,15 @@ npm run dev
 ```
 
 The local Vite server proxies `/api` requests to `http://localhost:4000`. Production
-builds default to the deployed backend at `https://r-exchange-three.vercel.app`.
-Set `VITE_API_URL` in the Vercel frontend project to override that origin; the
-backend must also be configured with its Supabase and JWT environment variables.
+builds default to the Vercel backend function at
+`https://r-exchange-three.vercel.app/api`. Deploy the backend Vercel project with
+its root directory set to `backend`, and configure its Supabase and JWT environment
+variables. Set `VITE_API_URL` in the frontend Vercel project to override the API
+base URL.
+
+The `backend/api/[...route].ts` function adapts the Express app to Vercel's
+`/api/*` function routes. Check `https://r-exchange-three.vercel.app/api/health`
+for the backend health response after deploying.
 
 To create a backend deployment, use Render's **New Blueprint** flow with this
 repository and the root `render.yaml`. Set the prompted Supabase and JWT secrets
